@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amruttulya Tea – Reviews</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --chai: #c8622a;
+    --chai-light: #e8895a;
+    --cream: #fdf6ec;
+    --brown: #3b1f0a;
+    --gold: #d4a843;
+    --steam: rgba(200,98,42,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--brown);
+    min-height: 100vh;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: linear-gradient(160deg, #3b1f0a 0%, #7a3b10 60%, #c8622a 100%);
+    padding: 40px 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-icon { font-size: 52px; margin-bottom: 8px; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight:700;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .hero h1 em { font-style:italic; color: var(--gold); }
+  .hero p { color: rgba(255,255,255,0.7); margin-top:6px; font-size:13px; }
+  .hero-badge {
+    display:inline-block; margin-top:14px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px; padding: 4px 14px;
+    color: var(--gold); font-size:12px; font-weight:500;
+    letter-spacing:1px;
+  }
+
+  /* ---- STATS ---- */
+  .stats-bar {
+    display:flex; gap:1px;
+    background:#e0cdb8;
+    border-bottom: 1px solid #e0cdb8;
+  }
+  .stat {
+    flex:1; background:var(--cream);
+    padding:14px 8px; text-align:center;
+  }
+  .stat-num { font-size:22px; font-weight:700; color:var(--chai); font-family:'Playfair Display',serif; }
+  .stat-label { font-size:10px; color:#9a7a60; text-transform:uppercase; letter-spacing:.8px; margin-top:2px; }
+
+  /* ---- FORM ---- */
+  .section { padding: 20px 16px; }
+  .section-title {
+    font-family:'Playfair Display',serif;
+    font-size:18px; font-weight:700;
+    margin-bottom:14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .section-title::after {
+    content:''; flex:1; height:1px;
+    background: linear-gradient(to right, var(--chai-light), transparent);
+  }
+
+  .card {
+    background:#fff;
+    border-radius:16px;
+    padding:18px;
+    box-shadow: 0 2px 12px rgba(59,31,10,0.08);
+    border: 1px solid #f0e0cc;
+  }
+
+  label { font-size:12px; font-weight:500; text-transform:uppercase; letter-spacing:.7px; color:#9a7a60; display:block; margin-bottom:6px; }
+
+  input[type=text], textarea, select {
+    width:100%;
+    background: #fdf8f3;
+    border: 1.5px solid #e8d5be;
+    border-radius:10px;
+    padding:12px 14px;
+    font-family:'DM Sans',sans-serif;
+    font-size:14px; color:var(--brown);
+    outline:none;
+    transition: border-color .2s;
+    margin-bottom:14px;
+  }
+  input[type=text]:focus, textarea:focus, select:focus {
+    border-color: var(--chai);
+    background:#fff;
+  }
+  textarea { resize:none; height:90px; }
+
+  /* Stars */
+  .star-row { display:flex; gap:6px; margin-bottom:14px; }
+  .star-btn {
+    font-size:28px; background:none; border:none;
+    cursor:pointer; transition:transform .15s;
+    filter: grayscale(1) opacity(.4);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .star-btn.active { filter:none; transform:scale(1.15); }
+  .star-btn:hover { transform:scale(1.2); filter:none; }
+
+  /* Menu chips */
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .chip {
+    padding:6px 14px; border-radius:20px;
+    border: 1.5px solid #e8d5be;
+    background:#fdf8f3;
+    font-size:13px; cursor:pointer;
+    transition: all .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .chip.selected {
+    background:var(--chai); color:#fff; border-color:var(--chai);
+  }
+
+  .submit-btn {
+    width:100%; padding:15px;
+    background: linear-gradient(135deg, var(--chai), #a04a18);
+    color:#fff; font-family:'DM Sans',sans-serif;
+    font-size:15px; font-weight:600;
+    border:none; border-radius:12px;
+    cursor:pointer; letter-spacing:.5px;
+    box-shadow: 0 4px 16px rgba(200,98,42,0.4);
+    transition: transform .15s, box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .submit-btn:active { transform:scale(0.97); }
+
+  /* ---- REVIEWS LIST ---- */
+  .review-card {
+    background:#fff;
+    border-radius:14px;
+    padding:16px;
+    margin-bottom:12px;
+    border: 1px solid #f0e0cc;
+    box-shadow: 0 1px 8px rgba(59,31,10,0.05);
+    animation: slideIn .3s ease;
+  }
+  @keyframes slideIn {
+    from { opacity:0; transform:translateY(10px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .rv-header { display:flex; justify-content:space-between; align-items:flex-start; }
+  .rv-name { font-weight:600; font-size:15px; }
+  .rv-item {
+    display:inline-block; margin-top:3px;
+    background:#fdf0e0; color:var(--chai);
+    border-radius:10px; padding:2px 10px;
+    font-size:11px; font-weight:500;
+  }
+  .rv-stars { font-size:16px; }
+  .rv-text { margin-top:10px; font-size:14px; line-height:1.55; color:#5a3a1a; }
+  .rv-date { margin-top:8px; font-size:11px; color:#b09a80; }
+  .rv-divider { height:1px; background:#f0e4d4; margin:8px 0; }
+
+  .empty-state {
+    text-align:center; padding:40px 20px;
+    color:#b09a80;
+  }
+  .empty-state .empty-icon { font-size:48px; margin-bottom:12px; opacity:.6; }
+  .empty-state p { font-size:14px; }
+
+  /* Toast */
+  .toast {
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(60px);
+    background: #3b1f0a; color:#fff;
+    padding:12px 24px; border-radius:20px;
+    font-size:14px; font-weight:500;
+    transition:transform .3s ease;
+    z-index:999;
+    white-space:nowrap;
+  }
+  .toast.show { transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-icon">☕</div>
+  <h1>Amruttulya<br><em>Chai & Reviews</em></h1>
+  <p>Share your chai experience with us</p>
+  <span class="hero-badge">⭐ Customer Reviews</span>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num" id="totalCount">0</div><div class="stat-label">Reviews</div></div>
+  <div class="stat"><div class="stat-num" id="avgRating">—</div><div class="stat-label">Avg Rating</div></div>
+  <div class="stat"><div class="stat-num" id="todayCount">0</div><div class="stat-label">Today</div></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Write a Review</div>
+  <div class="card">
+    <label>Your Name</label>
+    <input type="text" id="nameInput" placeholder="e.g. Rahul Sharma" maxlength="40">
+
+    <label>What did you order?</label>
+    <div class="chips" id="menuChips">
+      <div class="chip" data-val="Cutting Chai">☕ Cutting Chai</div>
+      <div class="chip" data-val="Masala Chai">🌶 Masala Chai</div>
+      <div class="chip" data-val="Ginger Chai">🫚 Ginger Chai</div>
+      <div class="chip" data-val="Special Chai">✨ Special Chai</div>
+      <div class="chip" data-val="Bun Maska">🍞 Bun Maska</div>
+      <div class="chip" data-val="Biscuit">🍪 Biscuit</div>
+    </div>
+
+    <label>Your Rating</label>
+    <div class="star-row" id="starRow">
+      <button class="star-btn" data-val="1">⭐</button>
+      <button class="star-btn" data-val="2">⭐</button>
+      <button class="star-btn" data-val="3">⭐</button>
+      <button class="star-btn" data-val="4">⭐</button>
+      <button class="star-btn" data-val="5">⭐</button>
+    </div>
+
+    <label>Your Review</label>
+    <textarea id="reviewText" placeholder="How was the chai? Tell us what you loved…"></textarea>
+
+    <button class="submit-btn" onclick="submitReview()">☕ Submit Review</button>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0">
+  <div class="section-title">All Reviews</div>
+  <div id="reviewsList"></div>
+</div>
+
+<div class="toast" id="toast">✅ Review saved!</div>
+
+<script>
+  const STORAGE_KEY = 'amruttulya_reviews';
+  let selectedRating = 0;
+  let selectedItem = '';
+
+  // --- Load & Save ---
+  function loadReviews() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch(e) { return []; }
+  }
+  function saveReviews(reviews) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
+  }
+
+  // --- Stars ---
+  document.querySelectorAll('.star-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedRating = parseInt(btn.dataset.val);
+      document.querySelectorAll('.star-btn').forEach((b,i) => {
+        b.classList.toggle('active', i < selectedRating);
+      });
+    });
+  });
+
+  // --- Chips ---
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      selectedItem = chip.dataset.val;
+    });
+  });
+
+  // --- Submit ---
+  function submitReview() {
+    const name = document.getElementById('nameInput').value.trim();
+    const text = document.getElementById('reviewText').value.trim();
+
+    if (!name) { alert('Please enter your name.'); return; }
+    if (!selectedRating) { alert('Please give a star rating.'); return; }
+    if (!text) { alert('Please write a review.'); return; }
+
+    const reviews = loadReviews();
+    reviews.unshift({
+      name, rating: selectedRating,
+      item: selectedItem || 'Chai',
+      text,
+      date: new Date().toISOString()
+    });
+    saveReviews(reviews);
+    resetForm();
+    renderReviews();
+    updateStats();
+    showToast('☕ Review saved! Shukriya!');
+  }
+
+  function resetForm() {
+    document.getElementById('nameInput').value = '';
+    document.getElementById('reviewText').value = '';
+    selectedRating = 0; selectedItem = '';
+    document.querySelectorAll('.star-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+  }
+
+  // --- Render ---
+  function renderReviews() {
+    const reviews = loadReviews();
+    const list = document.getElementById('reviewsList');
+    if (!reviews.length) {
+      list.innerHTML = `<div class="empty-state"><div class="empty-icon">☕</div><p>No reviews yet.<br>Be the first to share your chai experience!</p></div>`;
+      return;
+    }
+    list.innerHTML = reviews.map((r,i) => `
+      <div class="review-card">
+        <div class="rv-header">
+          <div>
+            <div class="rv-name">${escHtml(r.name)}</div>
+            <span class="rv-item">${escHtml(r.item)}</span>
+          </div>
+          <div class="rv-stars">${'⭐'.repeat(r.rating)}</div>
+        </div>
+        <div class="rv-divider"></div>
+        <div class="rv-text">${escHtml(r.text)}</div>
+        <div class="rv-date">${formatDate(r.date)}</div>
+      </div>
+    `).join('');
+  }
+
+  function updateStats() {
+    const reviews = loadReviews();
+    document.getElementById('totalCount').textContent = reviews.length;
+    if (reviews.length) {
+      const avg = (reviews.reduce((s,r)=>s+r.rating,0)/reviews.length).toFixed(1);
+      document.getElementById('avgRating').textContent = avg;
+    } else {
+      document.getElementById('avgRating').textContent = '—';
+    }
+    const today = new Date().toDateString();
+    const todayC = reviews.filter(r => new Date(r.date).toDateString()===today).length;
+    document.getElementById('todayCount').textContent = todayC;
+  }
+
+  function escHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function formatDate(iso) {
+    const d = new Date(iso);
+    return d.toLocaleDateString('en-IN', {day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 2800);
+  }
+
+  // Init
+  renderReviews();
+  updateStats();
+</script>
+</body>
+</html>
